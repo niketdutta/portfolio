@@ -1,0 +1,90 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        "surface-container-low": "#1c1b1b",
+        "on-primary-fixed": "#271900",
+        "on-primary-container": "#6b4c00",
+        "secondary-fixed": "#e2e2e2",
+        "inverse-surface": "#e5e2e1",
+        "surface-container-high": "#2a2a2a",
+        "surface-dim": "#131313",
+        "on-primary-fixed-variant": "#5e4200",
+        "primary-fixed": "#ffdea8",
+        "on-background": "#e5e2e1",
+        "on-secondary": "#2f3131",
+        "inverse-on-surface": "#313030",
+        "secondary": "#c6c6c7",
+        "outline-variant": "#514532",
+        "on-primary": "#412d00",
+        "background": "#131313",
+        "on-tertiary-fixed": "#1c1b1b",
+        "surface": "#131313",
+        "tertiary-fixed": "#e5e2e1",
+        "on-secondary-fixed-variant": "#454747",
+        "surface-container": "#201f1f",
+        "on-surface-variant": "#d5c4ab",
+        "primary": "#ffdca1",
+        "on-surface": "#e5e2e1",
+        "tertiary": "#e3e0df",
+        "on-secondary-container": "#b4b5b5",
+        "surface-container-highest": "#353534",
+        "error": "#ffb4ab",
+        "surface-tint": "#ffba20",
+        "tertiary-container": "#c7c4c4",
+        "error-container": "#93000a",
+        "on-tertiary-container": "#525151",
+        "surface-container-lowest": "#0e0e0e",
+        "secondary-container": "#454747",
+        "on-tertiary": "#313030",
+        "primary-fixed-dim": "#ffba20",
+        "secondary-fixed-dim": "#c6c6c7",
+        "on-tertiary-fixed-variant": "#474746",
+        "on-error": "#690005",
+        "surface-variant": "#353534",
+        "surface-bright": "#3a3939",
+        "on-secondary-fixed": "#1a1c1c",
+        "inverse-primary": "#7c5800",
+        "tertiary-fixed-dim": "#c8c6c5",
+        "primary-container": "#ffb800",
+        "outline": "#9e8f78",
+        "on-error-container": "#ffdad6"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      spacing: {
+        "gutter": "1.5rem",
+        "stack-md": "1rem",
+        "stack-sm": "0.5rem",
+        "section-gap": "5rem",
+        "margin-page": "2rem"
+      },
+      fontFamily: {
+        "subheading": ["Space Grotesk", "sans-serif"],
+        "label-sm": ["Space Grotesk", "sans-serif"],
+        "headline-lg-mobile": ["Bricolage Grotesque", "sans-serif"],
+        "headline-lg": ["Bricolage Grotesque", "sans-serif"],
+        "display-xl": ["Bricolage Grotesque", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"]
+      },
+      fontSize: {
+        "subheading": ["20px", { "lineHeight": "140%", "fontWeight": "600" }],
+        "label-sm": ["12px", { "lineHeight": "120%", "fontWeight": "500" }],
+        "headline-lg-mobile": ["32px", { "lineHeight": "110%", "fontWeight": "700" }],
+        "headline-lg": ["48px", { "lineHeight": "110%", "fontWeight": "700" }],
+        "display-xl": ["80px", { "lineHeight": "90%", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+        "body-md": ["16px", { "lineHeight": "160%", "fontWeight": "400" }]
+      }
+    },
+  },
+  plugins: [],
+}

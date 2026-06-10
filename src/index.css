@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght,GRAD@12..96,75..125,200..800,0&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Plus+Jakarta+Sans:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'CHETKIYTYPEFACE';
+  src: url("./assets/fonts/CHETKIYTYPEFACE.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'PaintRough';
+  src: url('./assets/fonts/Paint Rough.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  background-color: #131313;
+  color: #e5e2e1;
+  overflow-x: hidden;
+}
+
+.doodle-text {
+  -webkit-text-stroke: 1px #ffdca1;
+  color: transparent;
+}
+
+.spray-paint {
+  font-family: 'CHETKIYTYPEFACE', sans-serif;
+  filter: blur(0.5px) contrast(200%);
+  text-shadow: 0 0 10px rgba(255, 220, 161, 0.3);
+}
+
+.paint-rough {
+  font-family: 'PaintRough', sans-serif;
+}
+
+.hand-drawn-border {
+  border: 2px solid #ffb800;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.polaroid-frame {
+  background: white;
+  padding: 12px 12px 48px 12px;
+  box-shadow: 10px 10px 0px #ffb800;
+  transform: rotate(-2deg);
+}
+
+.star-bullet::before {
+  content: '✦';
+  color: #ffb800;
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px) rotate(0.5deg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  animation: marquee 30s linear infinite;
+}
