@@ -2,10 +2,9 @@ import React from 'react';
 
 const Footer = () => {
   const socialLinks = [
-    { label: 'Instagram', url: 'https://www.instagram.com', id: 'footer-social-instagram' },
+    { label: 'Instagram', url: 'https://www.instagram.com/n1k3t_', id: 'footer-social-instagram' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com', id: 'footer-social-linkedin' },
-    { label: 'Email', url: 'mailto:shanayalayla27@gmail.com', id: 'footer-social-email' },
-    { label: 'Behance', url: 'https://www.behance.net', id: 'footer-social-behance' }
+    { label: 'Email', url: 'mailto:niketdutta@gmail.com', id: 'footer-social-email' },
   ];
 
   return (
@@ -34,7 +33,7 @@ const Footer = () => {
         </div>
         
         <div className="text-body-md font-label-sm text-on-surface-variant text-center md:text-right">
-          © 2026 Niket Dutta MAULIDA — ALL RIGHTS RESERVED
+          © 2026 Niket Dutta — ALL RIGHTS RESERVED
         </div>
       </div>
     </footer>

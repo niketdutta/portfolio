@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = ({ onOpenHireModal }) => {
   const [activeSection, setActiveSection] = useState('work');
@@ -69,22 +70,25 @@ const Navbar = ({ onOpenHireModal }) => {
 
   return (
     <>
-      <header
-        className={`
-          fixed top-6 left-1/2 -translate-x-1/2 z-50
-          transition-all duration-500
-          ${
-            showNavbar
-              ? 'translate-y-0 opacity-100'
-              : '-translate-y-32 opacity-0'
-          }
-        `}
+      <motion.header
+        initial={{ y: -100, x: '-50%', opacity: 0 }}
+        animate={{
+          y: showNavbar ? 0 : -120,
+          x: '-50%',
+          opacity: showNavbar ? 1 : 0
+        }}
+        transition={{
+          type: 'spring',
+          stiffness: 260,
+          damping: 24
+        }}
+        className="fixed top-6 left-1/2 z-50 w-[90%] max-w-4xl"
       >
         <nav
           className="
             flex items-center justify-between
             gap-8
-            px-8 py-4
+            px-6 py-3 md:px-8 md:py-4
             rounded-full
             bg-white/5
             backdrop-blur-xl
@@ -101,28 +105,41 @@ const Navbar = ({ onOpenHireModal }) => {
               font-bold
               tracking-tight
               whitespace-nowrap
+              hover:opacity-85
+              transition-opacity
             "
           >
             Niket Dutta
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
                 onClick={(e) => handleNavClick(e, link.id)}
                 className={`
-                  transition-all duration-300
+                  relative px-4 py-2 rounded-full transition-colors duration-300
                   text-sm font-medium
                   ${
                     activeSection === link.id
-                      ? 'text-primary'
+                      ? 'text-black font-semibold'
                       : 'text-white/70 hover:text-white'
                   }
                 `}
               >
+                {activeSection === link.id && (
+                  <motion.span
+                    layoutId="activeNavTab"
+                    className="absolute inset-0 bg-primary rounded-full -z-10"
+                    transition={{
+                      type: 'spring',
+                      stiffness: 300,
+                      damping: 30
+                    }}
+                  />
+                )}
                 {link.label}
               </a>
             ))}
@@ -130,26 +147,10 @@ const Navbar = ({ onOpenHireModal }) => {
 
           {/* Right Side */}
           <div className="flex items-center gap-3">
-            <button
-              onClick={onOpenHireModal}
-              className="
-                hidden md:block
-                px-5 py-2
-                rounded-full
-                bg-primary
-                text-black
-                font-semibold
-                hover:scale-105
-                transition-all duration-300
-              "
-            >
-              Hire Me
-            </button>
-
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-primary"
+              className="md:hidden text-primary flex items-center justify-center p-1"
               aria-label="Toggle Menu"
             >
               <span className="material-symbols-outlined text-3xl">
@@ -160,53 +161,46 @@ const Navbar = ({ onOpenHireModal }) => {
         </nav>
 
         {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div
-            className="
-              md:hidden
-              mt-3
-              rounded-3xl
-              bg-black/80
-              backdrop-blur-xl
-              border border-white/10
-              p-5
-              flex flex-col gap-4
-            "
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => handleNavClick(e, link.id)}
-                className={`
-                  py-2 transition-all
-                  ${
-                    activeSection === link.id
-                      ? 'text-primary'
-                      : 'text-white/70'
-                  }
-                `}
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <button
-              onClick={onOpenHireModal}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
               className="
-                mt-2
-                py-3
-                rounded-full
-                bg-primary
-                text-black
-                font-semibold
+                md:hidden
+                mt-3
+                rounded-3xl
+                bg-black/90
+                backdrop-blur-xl
+                border border-white/10
+                p-5
+                flex flex-col gap-4
+                overflow-hidden
               "
             >
-              Hire Me
-            </button>
-          </div>
-        )}
-      </header>
+              {navLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleNavClick(e, link.id)}
+                  className={`
+                    py-2 transition-all px-4 rounded-xl
+                    ${
+                      activeSection === link.id
+                        ? 'text-black bg-primary font-semibold'
+                        : 'text-white/70 hover:text-white'
+                    }
+                  `}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.header>
     </>
   );
 };

@@ -1,42 +1,65 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import { motion } from "framer-motion";
 import circle from "../assets/svg/Document.svg";
 import letterN from "../assets/svg/n-yellow.svg";
 
+const projects = [
+  {
+    id: 1,
+    name: "Portfolio Website",
+    description:
+      "My personal portfolio website built with React and Tailwind CSS.",
+    language: "React",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/PhoenixUchiha/portfolio",
+  },
+  {
+    id: 2,
+    name: "ASCII Art Converter",
+    description:
+      "Convert images into colorful ASCII art directly from the terminal.",
+    language: "Python",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/PhoenixUchiha/ascii-converter",
+  },
+  {
+    id: 3,
+    name: "Discord Bot",
+    description:
+      "A custom Discord bot with moderation and utility commands.",
+    language: "JavaScript",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/PhoenixUchiha/discord-bot",
+  },
+];
+
 const Projects = () => {
-  const [repos, setRepos] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchRepos = async () => {
-      try {
-        const response = await fetch(
-          "https://api.github.com/users/PhoenixUchiha/repos?per_page=10&sort=pushed"
-        );
-
-        if (!response.ok) {
-          throw new Error(`GitHub API Error: ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        const latestRepos = data
-          .filter((repo) => !repo.private && !repo.fork)
-          .sort(
-            (a, b) => new Date(b.pushed_at) - new Date(a.pushed_at)
-          )
-          .slice(0, 3);
-
-        setRepos(latestRepos);
-      } catch (error) {
-        console.error("Failed to fetch repositories:", error);
-        setRepos([]);
-      } finally {
-        setLoading(false);
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1
       }
-    };
+    }
+  };
 
-    fetchRepos();
-  }, []);
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        type: "spring",
+        stiffness: 80,
+        damping: 15
+      }
+    }
+  };
 
   return (
     <section
@@ -44,29 +67,64 @@ const Projects = () => {
       className="relative max-w-7xl mx-auto px-gutter py-section-gap overflow-hidden"
     >
       {/* Floating Decorations */}
-
-      <div
-        className="absolute top-20 right-8 hidden lg:block animate-float"
-        style={{ animationDelay: "-1s" }}
+      <motion.div
+        drag
+        dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }}
+        dragElastic={0.2}
+        whileDrag={{ scale: 1.15 }}
+        whileHover={{ scale: 1.05 }}
+        initial={{ y: 0, opacity: 0 }}
+        animate={{
+          y: [0, -15, 0],
+          rotate: [12, 16, 12],
+          opacity: 0.7
+        }}
+        transition={{
+          y: { repeat: Infinity, repeatType: "reverse", duration: 5, ease: "easeInOut" },
+          rotate: { repeat: Infinity, repeatType: "reverse", duration: 6, ease: "easeInOut" },
+          opacity: { duration: 1, delay: 0.2 }
+        }}
+        className="absolute top-20 right-8 hidden lg:block cursor-grab active:cursor-grabbing z-20"
       >
         <img
           src={letterN}
           alt="N"
-          className="w-24 h-24 opacity-70 rotate-12 select-none pointer-events-none"
+          className="w-24 h-24 select-none pointer-events-none"
         />
-      </div>
+      </motion.div>
 
-      <div className="absolute bottom-16 left-6 hidden lg:block animate-float">
+      <motion.div
+        drag
+        dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }}
+        dragElastic={0.2}
+        whileDrag={{ scale: 1.15 }}
+        whileHover={{ scale: 1.05 }}
+        initial={{ y: 0, opacity: 0 }}
+        animate={{
+          y: [0, -12, 0],
+          opacity: 0.4
+        }}
+        transition={{
+          y: { repeat: Infinity, repeatType: "reverse", duration: 4, ease: "easeInOut" },
+          opacity: { duration: 1 }
+        }}
+        className="absolute bottom-16 left-6 hidden lg:block cursor-grab active:cursor-grabbing z-20"
+      >
         <img
           src={circle}
           alt=""
-          className="w-24 h-24 opacity-40 select-none pointer-events-none"
+          className="w-24 h-24 select-none pointer-events-none"
         />
-      </div>
+      </motion.div>
 
       {/* Heading */}
-
-      <div className="mb-16 select-none leading-none">
+      <motion.div 
+        initial={{ opacity: 0, x: -50, rotate: -4 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, margin: "-100px" }}
+        transition={{ type: "spring", stiffness: 80, damping: 15 }}
+        className="mb-16 select-none leading-none"
+      >
         <h2
           className="
             paint-rough
@@ -97,134 +155,126 @@ const Projects = () => {
         </h2>
 
         <p className="text-on-surface-variant text-lg mt-8 max-w-xl">
-          Some of my latest projects and experiments pulled directly from GitHub.
+          Some of my featured projects and experiments.
         </p>
-      </div>
+      </motion.div>
 
-      {/* Content */}
-
-      {loading ? (
-        <div className="flex justify-center py-20">
-          <p className="text-on-surface-variant text-lg">
-            Loading latest repositories...
-          </p>
-        </div>
-      ) : repos.length === 0 ? (
-        <div className="flex justify-center py-20">
-          <p className="text-on-surface-variant text-lg">
-            No public repositories found.
-          </p>
-        </div>
-      ) : (
-        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-          {repos.map((repo, index) => (
-            <a
-              key={repo.id}
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group"
+      {/* Projects */}
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-150px" }}
+        className="grid md:grid-cols-2 xl:grid-cols-3 gap-8"
+      >
+        {projects.map((project, index) => (
+          <motion.a
+            key={project.id}
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            variants={itemVariants}
+            className="group block"
+          >
+            <motion.div
+              whileHover={{
+                y: -12,
+                scale: 1.03,
+                rotate: index === 0 ? 0 : index === 1 ? -1 : 1
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 260,
+                damping: 20
+              }}
+              className={`
+                h-full rounded-2xl p-7 shadow-xl cursor-pointer
+                ${
+                  index === 0
+                    ? "glass-card rotate-[-2deg]"
+                    : index === 1
+                    ? "bg-primary text-black rotate-[1deg]"
+                    : "border-2 border-dashed border-primary rotate-[-1deg]"
+                }
+              `}
             >
-              <div
-                className={`
-                  h-full rounded-2xl p-7 shadow-xl
-                  transition-all duration-300
-                  hover:-translate-y-3 hover:scale-[1.02]
-                  ${
-                    index === 0
-                      ? "glass-card rotate-[-2deg]"
-                      : index === 1
-                      ? "bg-primary text-black rotate-[1deg]"
-                      : "border-2 border-dashed border-primary rotate-[-1deg]"
-                  }
-                `}
-              >
-                <div className="flex items-center justify-between mb-5">
-                  <span
-                    className={`text-xs uppercase tracking-[0.2em] ${
-                      index === 1
-                        ? "text-black/70"
-                        : "text-primary"
-                    }`}
-                  >
-                    Latest Repo
-                  </span>
-
-                  <span className="text-lg">↗</span>
-                </div>
-
-                <h3 className="text-2xl font-bold uppercase break-words mb-4">
-                  {repo.name.replace(/-/g, " ")}
-                </h3>
-
-                <p
-                  className={`leading-relaxed min-h-[100px] ${
-                    index === 1
-                      ? "text-black/80"
-                      : "text-on-surface-variant"
+              <div className="flex items-center justify-between mb-5">
+                <span
+                  className={`text-xs uppercase tracking-[0.2em] ${
+                    index === 1 ? "text-black/70" : "text-primary"
                   }`}
                 >
-                  {repo.description ||
-                    "A project built while learning, experimenting, and exploring new technologies."}
-                </p>
+                  Featured Project
+                </span>
 
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {repo.language && (
-                    <span
-                      className={`
-                        px-3 py-1 rounded-full text-xs border
-                        ${
-                          index === 1
-                            ? "border-black/30"
-                            : "border-primary"
-                        }
-                      `}
-                    >
-                      {repo.language}
-                    </span>
-                  )}
-
-                  <span
-                    className={`
-                      px-3 py-1 rounded-full text-xs border
-                      ${
-                        index === 1
-                          ? "border-black/30"
-                          : "border-primary"
-                      }
-                    `}
-                  >
-                    ⭐ {repo.stargazers_count}
-                  </span>
-
-                  <span
-                    className={`
-                      px-3 py-1 rounded-full text-xs border
-                      ${
-                        index === 1
-                          ? "border-black/30"
-                          : "border-primary"
-                      }
-                    `}
-                  >
-                    🍴 {repo.forks_count}
-                  </span>
-                </div>
-
-                <div
-                  className={`mt-8 font-bold uppercase text-sm ${
-                    index === 1
-                      ? "text-black"
-                      : "text-primary"
-                  }`}
+                <motion.span 
+                  className="text-lg inline-block"
+                  whileHover={{ x: 5, y: -5 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 10 }}
                 >
-                  View Repository →
-                </div>
+                  ↗
+                </motion.span>
               </div>
-            </a>
-          ))}
-        </div>
-      )}
+
+              <h3 className="text-2xl font-bold uppercase break-words mb-4">
+                {project.name}
+              </h3>
+
+              <p
+                className={`leading-relaxed min-h-[100px] ${
+                  index === 1
+                    ? "text-black/80"
+                    : "text-on-surface-variant"
+                }`}
+              >
+                {project.description}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mt-6">
+                <span
+                  className={`px-3 py-1 rounded-full text-xs border ${
+                    index === 1
+                      ? "border-black/30"
+                      : "border-primary"
+                  }`}
+                >
+                  {project.language}
+                </span>
+
+                <span
+                  className={`px-3 py-1 rounded-full text-xs border ${
+                    index === 1
+                      ? "border-black/30"
+                      : "border-primary"
+                  }`}
+                >
+                  ⭐ {project.stars}
+                </span>
+
+                <span
+                  className={`px-3 py-1 rounded-full text-xs border ${
+                    index === 1
+                      ? "border-black/30"
+                      : "border-primary"
+                  }`}
+                >
+                  🍴 {project.forks}
+                </span>
+              </div>
+
+              <div
+                className={`mt-8 font-bold uppercase text-sm ${
+                  index === 1
+                    ? "text-black"
+                    : "text-primary"
+                }`}
+              >
+                View Repository →
+              </div>
+            </motion.div>
+          </motion.a>
+        ))}
+      </motion.div>
     </section>
   );
 };
