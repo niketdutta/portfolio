@@ -8,21 +8,21 @@ const projects = [
     id: 1,
     name: "Portfolio Website",
     description:
-      "My personal portfolio website built with React and Tailwind CSS.",
+      "Latest version of my personal portfolio website built with React and Tailwind CSS.",
     language: "React",
     stars: 0,
     forks: 0,
-    url: "https://github.com/PhoenixUchiha/portfolio",
+    url: "https://github.com/PhoenixUchiha/Niket-V2.git",
   },
   {
     id: 2,
-    name: "ASCII Art Converter",
+    name: "OrchtraJs",
     description:
-      "Convert images into colorful ASCII art directly from the terminal.",
-    language: "Python",
+      "A discord lavalink library to make music bot easier.",
+    language: "Typescript",
     stars: 0,
     forks: 0,
-    url: "https://github.com/PhoenixUchiha/ascii-converter",
+    url: "https://github.com/PhoenixUchiha/Orchtra.git",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const projects = [
     language: "JavaScript",
     stars: 0,
     forks: 0,
-    url: "https://github.com/PhoenixUchiha/discord-bot",
+    url: "https://github.com/PhoenixUchiha/Ultimate-Discord-Bot-Handler.git",
   },
 ];
 

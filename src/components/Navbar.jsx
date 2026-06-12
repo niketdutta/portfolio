@@ -9,8 +9,8 @@ const Navbar = ({ onOpenHireModal }) => {
   const navLinks = [
     { id: 'work', label: 'Work' },
     { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
+    { id: 'strengths', label: 'Journey' },
+    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }
   ];
 
