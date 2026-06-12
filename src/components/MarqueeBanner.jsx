@@ -12,7 +12,7 @@ const MarqueeBanner = () => {
         <span className="material-symbols-outlined text-6xl text-primary" aria-hidden="true">star</span>
         <span className="text-display-xl doodle-text opacity-30">CREATIVE</span>
         <span className="material-symbols-outlined text-6xl text-primary" aria-hidden="true">star</span>
-        <span className="text-display-xl doodle-text opacity-30">AREA</span>
+        <span className="text-display-xl doodle-text opacity-30">PROJECTS</span>
         <span className="material-symbols-outlined text-6xl text-primary" aria-hidden="true">star</span>
         <span className="text-display-xl doodle-text opacity-30">PORTFOLIO</span>
         <span className="material-symbols-outlined text-6xl text-primary" aria-hidden="true">star</span>

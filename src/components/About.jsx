@@ -10,6 +10,7 @@ const About = () => {
       {/* Left Content */}
       <div className="md:col-span-7 order-2 md:order-1">
 
+        {/* Heading */}
         <div className="mb-12 select-none leading-none">
           <h2
             className="
@@ -28,94 +29,31 @@ const About = () => {
           </h2>
         </div>
 
-        <p className="text-body-md text-on-surface-variant max-w-2xl leading-relaxed text-lg mb-6">
-          Hi, I'm Niket Dutta, a final-year high school student with a passion
-          for software development, technology, and building cool things on the
-          internet. I love creating projects, exploring new technologies, and
-          continuously sharpening my skills as a developer.
+        {/* Intro */}
+        <p className="text-body-md text-on-surface-variant max-w-2xl leading-relaxed text-lg mb-8">
+          Hi, I'm Niket Dutta, a Class 12 student passionate about software
+          development, technology, and building things on the internet. I enjoy
+          turning ideas into projects, exploring new technologies, and
+          continuously improving my skills as a developer.
         </p>
 
+        {/* Personal Statement */}
         <div className="mb-8">
-          <h3 className="font-subheading text-primary text-xl mb-4">
-            Technologies I've Been Working With
-          </h3>
-
-          <div className="flex flex-wrap gap-3">
-            {[
-              "Python",
-              "JavaScript",
-              "TypeScript",
-              "React.js",
-              "Java",
-              "HTML & CSS",
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="
-                  px-4
-                  py-2
-                  border
-                  border-primary
-                  text-white
-                  rounded-full
-                  text-sm
-                  hover:bg-primary
-                  hover:text-on-primary
-                  transition-all
-                  duration-300
-                "
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p className="text-primary text-xl font-subheading">
+            Student by day. Developer by passion. Builder by choice.
+          </p>
         </div>
 
-        <p className="text-body-md text-on-surface-variant max-w-2xl leading-relaxed text-lg mb-10">
-          When I'm not coding, you'll find me reading books, gaming, exploring
-          PC hardware and tech gadgets, creating content, or working on new
-          ideas and side projects. I'm a huge tech nerd who loves learning how
-          things work and building things just for the fun of it.
+        {/* More About Me */}
+        <p className="text-body-md text-on-surface-variant max-w-2xl leading-relaxed text-lg">
+          Beyond coding, I enjoy gaming, exploring PC hardware, following the
+          latest tech trends, and working on side projects. I'm always curious
+          about how things work and love learning by building. Whether it's
+          creating a web application, experimenting with automation, or diving
+          into a new technology, I'm constantly looking for opportunities to
+          grow and challenge myself.
         </p>
 
-        {/* Social Icons */}
-        <div className="mt-12 flex gap-6">
-          <a
-            href="https://www.instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-            aria-label="Instagram"
-          >
-            <span className="material-symbols-outlined text-4xl">
-              infrared
-            </span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-            aria-label="LinkedIn"
-          >
-            <span className="material-symbols-outlined text-4xl">
-              work
-            </span>
-          </a>
-
-          <a
-            href="https://www.behance.net"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary hover:scale-110 hover:-translate-y-1 transition-all duration-300"
-            aria-label="Behance"
-          >
-            <span className="material-symbols-outlined text-4xl">
-              link
-            </span>
-          </a>
-        </div>
       </div>
 
       {/* Right Side SVG Polaroid */}

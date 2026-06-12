@@ -1,229 +1,231 @@
-import React from 'react';
+import React from "react";
+import circle from "../assets/svg/Document.svg";
+import letterN from "../assets/svg/n-yellow.svg";
 
 const Strengths = () => {
-  const experiences = [
+  const journey = [
     {
-      company: 'Portacaba',
-      role: 'Brand & Visual Creative Lead (In-House)',
-      period: 'April 2025 - Present'
+      title: "Building Real Projects",
+      description:
+        "I enjoy turning ideas into real applications, whether it's a web app, automation tool, or something built just for fun and learning.",
     },
     {
-      company: 'Wevitation',
-      role: 'UI/UX and Graphic Designer (Contract)',
-      period: 'Oktober 2024 - 2025'
+      title: "Exploring New Technologies",
+      description:
+        "I'm constantly learning new frameworks, tools, and technologies to expand my skills and understand how modern software is built.",
     },
     {
-      company: 'BBGP Kemendikdasmen',
-      role: 'Creative Designer Intern',
-      period: 'Sept 2024 - Jan 2025'
+      title: "Problem Solving Through Code",
+      description:
+        "I love tackling challenges with programming, breaking problems into smaller pieces and creating practical solutions.",
     },
     {
-      company: 'Telkom CorpU',
-      role: 'Graphic Designer Intern (MSIB)',
-      period: 'Feb 2024 - Juni 2024'
-    }
-  ];
-
-  const educations = [
-    {
-      period: '2021 - Present',
-      school: 'Institute Technology National Bandung (ITENAS)'
+      title: "Growing as a Developer",
+      description:
+        "Every project teaches me something new. My focus is on improving consistently, building better software, and becoming a skilled engineer.",
     },
-    {
-      period: '2019 - 2021',
-      school: 'PGII 2 Senior High School'
-    }
   ];
 
-  const skillsList = [
-    'Leadership',
-    'Team Work',
-    'Design',
-    'Problem Solving',
-    'Confident',
-    'Creative'
+  const interests = [
+    "Artificial Intelligence",
+    "Software Engineering",
+    "Open Source",
+    "Gaming",
+    "PC Hardware",
+    "Cybersecurity",
+    "Startups",
+    "Technology",
   ];
 
-  const interestsList = [
-    'Art, Sketch, and Croquis',
-    'Graphic Design and UI/UX',
-    'Business',
-    'Digital Marketing'
-  ];
-
-  const softwares = [
-    'Figma',
-    'Canva',
-    'Adobe Illustrator',
-    'Photoshop',
-    'Capcut'
+  const toolkit = [
+    "Python",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "Git",
+    "GitHub",
+    "Tailwind CSS",
+    "HTML",
+    "CSS",
+    "Java",
+    "VS Code",
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-gutter py-section-gap relative">
-      {/* Background Decorators */}
-      <div 
-        className="absolute top-0 left-0 -translate-x-1/2 opacity-10 pointer-events-none select-none"
-        aria-hidden="true"
+    <section
+      id="strengths"
+      className="relative max-w-7xl mx-auto px-gutter py-section-gap overflow-hidden"
+    >
+      {/* Floating Decorations */}
+
+      <div
+        className="absolute top-20 left-4 hidden lg:block animate-float"
+        style={{ animationDelay: "-1s" }}
       >
-        <span className="material-symbols-outlined text-[300px]" style={{ fontVariationSettings: "'opsz' 48" }}>
-          visibility
-        </span>
+        <img
+          src={letterN}
+          alt="N"
+          className="w-24 h-24 opacity-80 -rotate-12 select-none pointer-events-none"
+        />
       </div>
 
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row items-end justify-between mb-16">
-        <div>
-          <h2 className="font-display-xl text-white spray-paint">THIS IS MY</h2>
-          <h2 className="font-display-xl text-primary mt-[-20px]">STRENGTHS!</h2>
-        </div>
-        <div className="hand-drawn-border p-4 mb-4 hidden md:block select-none">
-          <p className="font-subheading text-primary italic">I'm so passionate about this!</p>
-        </div>
+      <div className="absolute top-40 right-10 hidden lg:block animate-float">
+        <img
+          src={circle}
+          alt=""
+          className="w-20 h-20 opacity-60 rotate-12 select-none pointer-events-none"
+        />
       </div>
 
-      {/* Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-        
-        {/* Experiences Card */}
-        <div 
-          id="experience"
-          className="md:col-span-8 glass-card rounded-xl p-8 border-l-4 border-l-primary"
+      <div
+        className="absolute bottom-20 right-0 hidden lg:block animate-float"
+        style={{ animationDelay: "-2s" }}
+      >
+        <img
+          src={circle}
+          alt=""
+          className="w-32 h-32 opacity-40 -rotate-12 select-none pointer-events-none"
+        />
+      </div>
+
+      {/* Heading */}
+
+      <div className="mb-16 select-none leading-none">
+        <h2
+          className="
+            paint-rough
+            text-white
+            text-[70px]
+            md:text-[120px]
+            lg:text-[150px]
+            leading-[0.75]
+            rotate-[-4deg]
+          "
         >
-          <div className="flex items-center gap-4 mb-8">
-            <span 
-              className="material-symbols-outlined text-primary text-4xl" 
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              star
-            </span>
-            <h3 className="font-headline-lg text-white">Experiences</h3>
+          TECH
+        </h2>
+
+        <h2
+          className="
+            paint-rough
+            text-primary
+            text-[70px]
+            md:text-[120px]
+            lg:text-[150px]
+            leading-[0.75]
+            rotate-[-4deg]
+            -mt-4
+          "
+        >
+          JOURNEY
+        </h2>
+
+        <p className="text-on-surface-variant text-lg mt-8 max-w-xl">
+          A curious student exploring technology through code and creativity.
+        </p>
+      </div>
+
+      {/* Main Grid */}
+
+      <div className="grid lg:grid-cols-12 gap-12">
+        {/* Left Side */}
+
+        <div className="lg:col-span-7">
+          <div className="flex items-center gap-3 mb-10">
+            <span className="text-primary text-2xl">✦</span>
+
+            <h3 className="text-white text-3xl md:text-4xl font-bold uppercase">
+              My Journey
+            </h3>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-8 gap-x-12">
-            {experiences.map((exp, index) => (
-              <div key={index} className="space-y-1 group">
-                <p className="text-primary font-bold transition-colors duration-300 group-hover:text-primary-container">
-                  {exp.company}
-                </p>
-                <p className="text-on-surface font-subheading text-lg leading-snug">
-                  {exp.role}
-                </p>
-                <p className="text-on-surface-variant text-label-sm uppercase tracking-wider">
-                  {exp.period}
+
+          <div className="space-y-10">
+            {journey.map((item, index) => (
+              <div key={index}>
+                <h4 className="text-primary font-bold text-xl mb-2">
+                  {item.title}
+                </h4>
+
+                <p className="text-on-surface-variant text-lg leading-relaxed max-w-2xl">
+                  {item.description}
                 </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Educations Card */}
-        <div className="md:col-span-4 bg-primary text-on-primary rounded-xl p-8 flex flex-col justify-between hover:scale-[1.02] transition-transform duration-300">
-          <div>
-            <div className="flex items-center gap-4 mb-8">
-              <span 
-                className="material-symbols-outlined text-on-primary text-4xl" 
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                school
-              </span>
-              <h3 className="font-headline-lg-mobile text-on-primary">Educations</h3>
-            </div>
-            
-            <div className="space-y-6">
-              {educations.map((edu, index) => (
-                <div key={index} className="space-y-1">
-                  <p className="font-bold text-on-primary-fixed-variant">{edu.period}</p>
-                  <p className="font-subheading leading-tight text-on-primary">{edu.school}</p>
-                </div>
+        {/* Right Side */}
+
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          {/* Current Status Card */}
+
+          <div className="bg-primary text-black p-8 rotate-[-2deg] rounded-md shadow-xl">
+            <h3 className="text-2xl font-bold uppercase mb-6">
+              Currently
+            </h3>
+
+            <p className="text-lg font-medium leading-relaxed">
+              Class XII Student
+              <br />
+              <br />
+              Learning software engineering, building projects, and exploring
+              new technologies every day.
+            </p>
+          </div>
+
+          {/* Interests */}
+
+          <div className="glass-card rounded-xl p-8">
+            <h3 className="text-primary text-2xl font-bold uppercase mb-6">
+              Interests
+            </h3>
+
+            <div className="flex flex-wrap gap-3">
+              {interests.map((item) => (
+                <span
+                  key={item}
+                  className="px-3 py-2 border border-outline rounded-full text-sm text-on-surface-variant"
+                >
+                  {item}
+                </span>
               ))}
             </div>
           </div>
-          
-          <div className="mt-8 pt-8 border-t border-on-primary/20" aria-hidden="true">
-            <span className="material-symbols-outlined text-6xl opacity-30 select-none">
-              verified
-            </span>
+
+          {/* Tech Stack */}
+
+          <div className="border-2 border-dashed border-primary rounded-xl p-8">
+            <h3 className="text-primary text-2xl font-bold uppercase mb-6">
+              Tech Stack
+            </h3>
+
+            <div className="flex flex-wrap gap-3">
+              {toolkit.map((tech) => (
+                <span
+                  key={tech}
+                  className="
+                    px-3
+                    py-2
+                    border
+                    border-primary
+                    rounded-full
+                    text-sm
+                    text-white
+                    hover:bg-primary
+                    hover:text-black
+                    transition-all
+                    duration-300
+                  "
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
-
-        {/* Skills Card */}
-        <div 
-          id="skills"
-          className="md:col-span-4 glass-card rounded-xl p-8 border-t-4 border-t-primary"
-        >
-          <div className="flex items-center gap-4 mb-6">
-            <span 
-              className="material-symbols-outlined text-primary text-3xl" 
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              bolt
-            </span>
-            <h3 className="font-headline-lg-mobile text-white">Skills</h3>
-          </div>
-          
-          <div className="grid grid-cols-2 gap-4">
-            {skillsList.map((skill, index) => (
-              <div 
-                key={index} 
-                className="star-bullet text-on-surface-variant text-sm font-medium transition-colors hover:text-primary duration-300"
-              >
-                {skill}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Interests Card */}
-        <div className="md:col-span-4 glass-card rounded-xl p-8">
-          <div className="flex items-center gap-4 mb-6">
-            <span 
-              className="material-symbols-outlined text-primary text-3xl" 
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              favorite
-            </span>
-            <h3 className="font-headline-lg-mobile text-white">Interests</h3>
-          </div>
-          
-          <ul className="space-y-2 text-on-surface-variant text-lg font-subheading">
-            {interestsList.map((interest, index) => (
-              <li 
-                key={index}
-                className="transition-colors hover:text-white duration-300 cursor-default"
-              >
-                {interest}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Software / Tech Stack Card */}
-        <div className="md:col-span-4 border-2 border-primary border-dashed rounded-xl p-8 flex flex-col justify-center">
-          <div className="flex items-center gap-4 mb-6">
-            <span 
-              className="material-symbols-outlined text-primary text-3xl" 
-              style={{ fontVariationSettings: "'FILL' 1" }}
-            >
-              grid_view
-            </span>
-            <h3 className="font-headline-lg-mobile text-white">Software</h3>
-          </div>
-          
-          <div className="flex flex-wrap gap-2">
-            {softwares.map((software, index) => (
-              <span 
-                key={index} 
-                className="bg-surface-container px-3 py-1 text-sm border border-outline-variant text-on-surface-variant rounded-md hover:text-primary hover:border-primary transition-all duration-300 cursor-default"
-              >
-                {software}
-              </span>
-            ))}
-          </div>
-        </div>
-
       </div>
-    </div>
+    </section>
   );
 };
 

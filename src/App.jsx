@@ -6,6 +6,7 @@ import Strengths from './components/Strengths';
 import MarqueeBanner from './components/MarqueeBanner';
 import Footer from './components/Footer';
 import HireModal from './components/HireModal';
+import Projects from './components/Projects';
 
 function App() {
   const [isHireModalOpen, setIsHireModalOpen] = useState(false);
@@ -26,6 +27,8 @@ function App() {
         
         {/* Infinite scrolling branding text banner */}
         <MarqueeBanner />
+
+        <Projects/>
       </main>
 
       <Footer />
