@@ -5,7 +5,6 @@ A high-impact, retro-brutalist developer portfolio website built with **React 19
 ## 📸 Previews
 
 ![Hero Section Preview](./public/1.png)
-![About Section Preview](./public/2.png)
 
 ---
 
