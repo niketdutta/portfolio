@@ -4,10 +4,8 @@ A high-impact, retro-brutalist developer portfolio website built with **React 19
 
 ## 📸 Previews
 
-<p align="center">
-  <img src="public/1.png" alt="Hero Section Preview" width="49%" />
-  <img src="public/2.png" alt="About Section Preview" width="49%" />
-</p>
+![Hero Section Preview](./public/1.png)
+![About Section Preview](./public/2.png)
 
 ---
 
