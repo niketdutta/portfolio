@@ -6,7 +6,7 @@ const Footer = () => {
     { label: 'Instagram', url: 'https://www.instagram.com/n1k3t_', id: 'footer-social-instagram' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com', id: 'footer-social-linkedin' },
     { label: 'Email', url: 'mailto:niketdutta@gmail.com', id: 'footer-social-email' },
-    {label: 'Github', url: 'https://github.com/PhoenixUchiha', id: 'footer-social-github'}
+    {label: 'Github', url: 'https://github.com/niketdutta', id: 'footer-social-github'}
   ];
 
   return (

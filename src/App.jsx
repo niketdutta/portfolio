@@ -12,6 +12,7 @@ import Projects from './components/Projects';
 import Loader from './components/Loader';
 
 import 'lenis/dist/lenis.css';
+import VinylPlayer from './components/VinylPlayer';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +51,8 @@ function App() {
               
               {/* Biography Section */}
               <About />
+
+              <VinylPlayer />
               
               {/* Skills, Educations & Experiences Grid */}
               <Strengths />
